@@ -41,6 +41,7 @@ public class workspace {
                         writeInt(dt, name, value);
                     }  catch (Exception e){
                         System.out.println("Invalid input");
+                        codeOptions();
                     }
                 } else if (dataType.equals("2")){
                     try{
@@ -53,6 +54,7 @@ public class workspace {
                         writeString(dt, name, value);
                     }  catch (Exception e){
                         System.out.println("Invalid input");
+                        codeOptions();
                     }
                 } else if (dataType.equals("3")){
                     try{
@@ -65,6 +67,7 @@ public class workspace {
                         writeBool(dt, name, value);
                     }  catch (Exception e){
                         System.out.println("Invalid input");
+                        codeOptions();
                     }
                 } else if (dataType.equals("4")){
                     try{
@@ -77,6 +80,7 @@ public class workspace {
                         writeFloat(dt, name, value);
                     }  catch (Exception e){
                         System.out.println("Invalid input");
+                        codeOptions();
                     }
                 }
                 
@@ -105,7 +109,7 @@ public class workspace {
                 writeOperation(choice, val1, val2);
             } catch (Exception e) {
                 System.out.println("Invalid input");
-                
+                codeOptions();
             }
         }
         else if (codeChoice.equals("4")){
@@ -128,7 +132,7 @@ public class workspace {
     }
     
     public void writeInt(String datatype, String name, int value){
-        String cppCode = datatype +" "+ name + " = " + value;
+        String cppCode = datatype +" "+ name + " = " + value+";";
         System.out.println(cppCode);
         list.add(cppCode);
         codeOptions();
@@ -136,7 +140,7 @@ public class workspace {
         
     }
     public void writeString(String datatype, String name, String value){
-        String cppCode = datatype +" "+ name + " = " + value;
+        String cppCode = datatype +" "+ name + " = " + value+";";
         System.out.println(cppCode);
         list.add(cppCode);
         codeOptions();
@@ -144,19 +148,20 @@ public class workspace {
 
     }
     public void writeFloat(String datatype, String name, float value){
-        String cppCode = datatype +" "+ name + " = " + value;
+        String cppCode = datatype +" "+ name + " = " + value+";";
         System.out.println(cppCode);
         list.add(cppCode);
+        codeOptions();
 
 
     }
     public void writeBool(String datatype, String name, int value){
         if (value == 1){
-            String cppCode = datatype +" "+ name + " = " + "True";
+            String cppCode = datatype +" "+ name + " = " + "True;";
             System.out.println(cppCode);
             list.add(cppCode);
         } else if (value == 2){
-            String cppCode = datatype +" "+ name + " = " + "False";
+            String cppCode = datatype +" "+ name + " = " + "False;";
             System.out.println(cppCode);
             list.add(cppCode);
             codeOptions();
@@ -166,7 +171,7 @@ public class workspace {
 
     }
     public void writePrint(String printStatement){
-        String cppCode = "std::cout >> " +printStatement + " >> std::endl";
+        String cppCode = "std::cout << " +printStatement + " << std::endl;";
         System.out.println(cppCode);
         list.add(cppCode);
         codeOptions();
@@ -182,7 +187,7 @@ public class workspace {
         } else if (op == 4) {
             operator = "/";
         }
-        String cppCode = value + operator + value2;
+        String cppCode = value + operator + value2+";";
         System.out.println(cppCode);
         list.add(cppCode);
         codeOptions();
@@ -204,8 +209,11 @@ public class workspace {
         System.out.println("write to blank file? Y/N");
         String choice = input.nextLine();
         if (choice.equals("Y")){
+            list.addFirst("int main(){");
+            list.addLast("}");
             Path file = Path.of("blankFile");
             try{
+                System.out.println("Writing to file...");
                 for (String cppCode : list) {
                     Files.writeString(file, cppCode);
                 }

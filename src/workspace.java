@@ -5,13 +5,45 @@ import java.io.IOException;
 import java.nio.file.Files;
 import java.nio.file.Path;
 
-public class workspace {
+public class workspace implements mainMenu{
     LinkedList<String> list = new LinkedList<>();
     Scanner input = new Scanner(System.in);
+    
+    public void mainMenu(){
+        System.out.println("Main Menu\n");
+        System.out.println("0) Exit");
+        System.out.println("1) Workspace");
+        System.out.println("2) See C++ code format");
+        String menuChoice = input.nextLine();
+        menuSelection(menuChoice);
+    }
+    
+    public void menuSelection(String menuChoice){
+        if (menuChoice.equals("0")){
+            System.out.println("Exiting program...");
+        } else if (menuChoice.equals("1")){
+            System.out.println("Workspace\n");
+            codeOptions();
+        } else if (menuChoice.equals("2")){
+            System.out.println("C++ code format\n");
+            System.out.println("FORMAT:");
+            System.out.println("Class - int main(){");
+            System.out.println("    Method - public void(or return datatype) [methodName]{ *OPTIONAL*");
+            System.out.println("        Function - for (int i=0;i<[int choice];i++){ *OPTIONAL*");
+            System.out.println("            Variables - [datatype] [variableName] = [value]");
+            System.out.println("            Operations - variableName(numeric) [+,-,*,or/] variableName(numeric) or number");
+            System.out.println("            Print statements - std::cout << 'printStatement'(in parenthesis) << std::endl");
+            System.out.println("        }");
+            System.out.println("    }");
+            System.out.println("}");
+        }
+        
+    }
     
     public void codeOptions(){
                                
         System.out.println("\nOptions");
+        System.out.println("0) exit workspace");
         System.out.println("1) variable");
         System.out.println("2) print");
         System.out.println("3) operation");
@@ -217,6 +249,10 @@ public class workspace {
                 for (String cppCode : list) {
                     Files.writeString(file, cppCode);
                 }
+                for (String cppCode : list) {
+                        System.out.println("YOUR COMPLETE CODE:\n");
+                    System.out.println(cppCode);
+                }
             } catch (Exception e) {
                 System.out.println("Couldn't write to blank file");
             }
@@ -226,7 +262,7 @@ public class workspace {
     }
     
     public void start(){
-        codeOptions();
+        mainMenu();
     }
     
     public static void main(String[] args) {

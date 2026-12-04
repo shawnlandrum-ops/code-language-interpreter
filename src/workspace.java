@@ -36,6 +36,7 @@ public class workspace implements mainMenu{
             System.out.println("        }");
             System.out.println("    }");
             System.out.println("}");
+            start();
         }
         
     }
@@ -56,7 +57,9 @@ public class workspace implements mainMenu{
     }
     
     public void inputCode(String codeChoice){
-        if (codeChoice.equals("1")){
+        if (codeChoice.equals("0")){
+            start();
+        } else if (codeChoice.equals("1")){
             System.out.println("variable\n");
             System.out.println("choose data type:");
             System.out.println("0) Exit, 1) integer, 2) string, 3) boolean, 4) float");
@@ -117,6 +120,8 @@ public class workspace implements mainMenu{
                 }
                 
                 
+            } else {
+                codeOptions();
             }
         } else if (codeChoice.equals("2")){
             System.out.println("print\n");
@@ -266,7 +271,7 @@ public class workspace implements mainMenu{
     }
     
     public static void main(String[] args) {
-        workspace w = new workspace();
+        workspace w = new workspace();       
         w.start();
     }
 }
